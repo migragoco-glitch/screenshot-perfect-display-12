@@ -255,7 +255,7 @@ export const en = {
   "nav.comingSoon": "Coming Soon",
   "nav.comingSoonTip": "Not available in this version — coming soon.",
 
-  "hero.title": "Readiness assessment, a personal step-by-step roadmap and progress tracking for starting life in a new country",
+  "hero.title": "Readiness assessment, a personal roadmap and progress tracking for starting life in a new country",
   "hero.sub":
     "Arriving in a new country, especially when you are not familiar with its language, laws, institutions and administrative procedures, can bring confusion and difficult decisions. Relying on incomplete or incorrect information can lead to wrong choices, wasted time and money, and emotional strain for you and your family.",
   "hero.eyebrow": "A step-by-step guide from preparation to settlement and social integration",
@@ -1228,7 +1228,7 @@ export const fa: Record<keyof typeof en, string> = {
   "nav.comingSoon": "به‌زودی",
   "nav.comingSoonTip": "در این نسخه فعال نیست — به‌زودی.",
 
-  "hero.title": "سنجش آمادگی، نقشهٔ راه گام‌به‌گام شخصی و پیگیری پیشرفت شما برای شروع زندگی در کشور جدید",
+  "hero.title": "سنجش آمادگی، نقشهٔ راه شخصی و پیگیری پیشرفت شما برای شروع زندگی در کشور جدید",
   "hero.sub":
     "ورود به کشوری جدید، به‌ویژه زمانی که با زبان، قوانین، نهادها و رویه‌های اداری آن آشنا نیستید، می‌تواند با سردرگمی و دشواری در تصمیم‌گیری همراه باشد. اتکا به اطلاعات ناقص یا نادرست ممکن است به انتخاب مسیرهای اشتباه، اتلاف وقت و هزینه و فشار روانی برای شما و خانواده‌تان منجر شود.",
   "hero.eyebrow": "راهنمای قدم‌به‌قدم از آمادگی تا استقرار و ادغام اجتماعی",
