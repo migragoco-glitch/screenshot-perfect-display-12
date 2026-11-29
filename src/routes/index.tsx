@@ -335,7 +335,7 @@ function Landing() {
               ] as const).map((step) => (
                 <li key={step.n} className={`how-stack how-step-${step.n}`}>
                   <div className="how-plate" aria-hidden />
-                  <Link to="/start" className="how-card glass-card rounded-3xl">
+                  <div className="how-card glass-card rounded-3xl">
                   <div className="how-card-inner">
                     <div className="how-card-text">
                       <div className="how-card-head">
@@ -394,7 +394,7 @@ function Landing() {
                       )}
                     </div>
                   </div>
-                  </Link>
+                  </div>
                 </li>
               ))}
             </ol>
