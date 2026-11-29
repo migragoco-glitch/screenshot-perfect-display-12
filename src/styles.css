@@ -469,6 +469,7 @@
 .how-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: stretch; }
 @media (min-width: 900px) { .how-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 .how-card { container-type: inline-size; min-width: 0; background: var(--readiness-highlight); color: var(--navigator-navy); border: 2px solid var(--navigator-teal); border-radius: 20px; padding: 24px; min-height: 300px; box-shadow: 0 4px 14px rgba(2,28,59,.06); transition: transform .2s, box-shadow .2s; text-align: start; }
+.how-card:hover, .how-card:focus-within { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--navigator-teal), 0 12px 28px rgba(2,28,59,.1); }
 .how-card-inner { display: flex; flex-direction: column; gap: 16px; height: 100%; }
 .how-card-text { min-width: 0; }
 .how-card-head { display: flex; align-items: flex-start; gap: 12px; }
@@ -521,13 +522,15 @@
 .how-step-4 { --layer-color: var(--navigator-light-teal); }
 .how-plate { position: absolute; z-index: -1; top: 0; inset-inline-end: -10px; inset-inline-start: 28px; bottom: 26px; border-radius: 20px; background: var(--layer-color); transition: transform 250ms ease-out; }
 .how-stack .how-card { position: relative; display: block; height: 100%; border: 1px solid var(--border); border-radius: var(--radius-3xl); background: color-mix(in oklab, var(--card) 78%, transparent); box-shadow: var(--shadow-card); transition: transform 250ms ease-out, box-shadow 250ms ease-out; }
+.how-stack .how-card:focus-visible { outline: 2px solid var(--layer-color); outline-offset: 3px; box-shadow: var(--shadow-lift), 0 0 0 1px var(--layer-color); }
 .home-hero-button { transition: transform 250ms ease-out; }
 @media (hover: hover) {
-  .home-hero-stack:hover .home-hero-front { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
-  .home-hero-stack:hover .home-hero-plate { transform: translateY(-2px); }
+  .home-hero-stack:hover .home-hero-front, .how-stack:hover .how-card { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .how-stack:hover .how-card { box-shadow: var(--shadow-lift), 0 0 0 1px var(--layer-color); }
+  .home-hero-stack:hover .home-hero-plate, .how-stack:hover .how-plate { transform: translateY(-2px); }
   .home-hero-button:hover { transform: translateY(-2px); }
 }
-.home-hero-front:active { transform: translateY(-1px) scale(.985); }
+.home-hero-front:active, .how-stack .how-card:active { transform: translateY(-1px) scale(.985); }
 .home-hero-front:has(.home-hero-button:active) { transform: none; }
 .home-hero-button:active { transform: scale(.97); }
 
