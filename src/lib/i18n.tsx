@@ -257,9 +257,9 @@ export const en = {
 
   "hero.title": "Readiness assessment, a personal roadmap and progress tracking for starting life in a new country",
   "hero.sub":
-    "Arriving in a new country, especially when you are not familiar with its language, laws, institutions and administrative procedures, can bring confusion and difficult decisions. Relying on incomplete or incorrect information can lead to wrong choices, wasted time and money, and emotional strain for you and your family.",
+    "Migration, especially when you are not familiar with the language, laws, institutions and administrative procedures of your destination, can bring confusion and difficult decisions. Relying on incomplete or incorrect information can lead to wrong choices, wasted time and money, and emotional strain for you and your family.",
   "hero.eyebrow": "A step-by-step guide from preparation to settlement and social integration",
-  "hero.sub2": "MigraGo helps you, without needing prior familiarity with the destination country's language and from anywhere, in a short time and with a free option, reach reliable information that fits your situation, identify the relevant actions and begin your settlement and social integration with a personal roadmap.",
+  "hero.sub2": "MigraGo helps you, without needing prior familiarity with the destination country's language and from anywhere, in a short time and with a free option, reach reliable information that fits your situation, identify the actions relevant to your needs, from residence and housing to tax and work, and begin your settlement and social integration with a personal roadmap.",
   "hero.tagline": "From reliable information to practical actions, with a roadmap that fits your situation.",
   "hero.badge": "Evidence-based integration pathway",
   "hero.badgeLine1": "Evidence-based integration pathway",
