@@ -140,6 +140,7 @@ export function AppHeader({ registered, quickCheckCta = false }: { registered?: 
             <Link to="/" hash="how-it-works" onClick={() => setMobileMenuOpen(false)} className="hover:text-foreground">{t("nav.how")}</Link>
             <Link to="/" hash="pricing" onClick={() => setMobileMenuOpen(false)} className="hover:text-foreground">{t("nav.pricing")}</Link>
             <Link to="/faq" onClick={() => setMobileMenuOpen(false)} className="hover:text-foreground">{t("nav.faq")}</Link>
+            <a href="https://www.migrago.fi" className="hover:text-foreground">{t("footer.qrCaption")}</a>
           </nav>
           <CountrySelector />
           <LanguageSwitch />
