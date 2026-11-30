@@ -560,6 +560,9 @@ function Assessment() {
         ) : null}
 
         <div className="mt-7 space-y-4">
+          {section === 5 && visible.some((q) => q.id === 31) ? (
+            <p className="text-xs leading-relaxed text-muted-foreground">{t("assessment.legalNote")}</p>
+          ) : null}
           {visible.filter((q) => questionNumbers.has(q.id)).map((q) => (
             <QuestionField
               key={q.id}
