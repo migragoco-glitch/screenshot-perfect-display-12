@@ -546,7 +546,7 @@ function Assessment() {
                     update({ founderTrack: opt.value });
                   }}
                   className={cn(
-                    "assessment-option rounded-2xl border px-5 py-2.5 text-sm font-semibold transition-all duration-200 ease-out",
+                    "assessment-option depth-tile rounded-2xl border px-5 py-2.5 text-sm font-semibold transition-all duration-200 ease-out",
                     founderTrack === opt.value
                       ? "border-secondary bg-secondary/12 ring-1 ring-secondary/40"
                       : "border-border bg-background enabled:hover:border-secondary/40",

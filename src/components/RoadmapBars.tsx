@@ -21,7 +21,7 @@ export function RoadmapBars({ compact = false, dimmed, entered = true, className
               <div className="flex min-h-0 flex-col items-center justify-end">
                 <PhaseIcon className={`mb-2 size-4 shrink-0 ${phase.color.split(" ")[1]}`} aria-hidden />
                 <div
-                  className={`roadmap-bar w-full ${compact ? "rounded-t-[10px]" : `rounded-t-lg ${phase.height}`} ${phase.color.split(" ")[0]}`}
+                  className={`roadmap-bar how-preview-bar how-preview-bar-${index + 1} w-full ${compact ? "rounded-t-[10px]" : `rounded-t-lg ${phase.height}`} ${phase.color.split(" ")[0]}`}
                   style={{ animationDelay: `${(lang === "fa" ? ROADMAP_PHASES.length - 1 - index : index) * 100}ms`, ...(compact ? { height: phase.compact } : {}) }}
                   aria-hidden
                 />

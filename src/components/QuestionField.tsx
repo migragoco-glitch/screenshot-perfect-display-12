@@ -202,7 +202,7 @@ export function QuestionField({ question: q, index, answer, onChange, levelColor
                   onClick={readOnly ? undefined : () => onChange?.({ value: n })}
                   style={selected === n ? fillStyle : undefined}
                   className={cn(
-                    "flex-1 rounded-2xl border py-3 text-sm font-bold tabular-nums shadow-[inset_0_1px_2px_rgba(11,37,69,0.05)] transition-all duration-200 ease-out enabled:hover:shadow-[0_0_0_3px_rgba(42,144,143,0.14)]",
+                    "depth-pill flex-1 rounded-2xl border py-3 text-sm font-bold tabular-nums shadow-[inset_0_1px_2px_rgba(11,37,69,0.05)] transition-all duration-200 ease-out enabled:hover:shadow-[0_0_0_3px_rgba(42,144,143,0.14)]",
                     selected === n
                       ? "border-secondary bg-secondary text-secondary-foreground"
                       : "border-border bg-background enabled:hover:border-secondary/40",

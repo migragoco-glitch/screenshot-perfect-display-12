@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Building2, CalendarDays, ChartLine, Check, ChevronDown, ClipboardCheck, Clock, Crown, Gift, Landmark, Route as RouteIcon, UserRoundCheck, Hourglass, Sparkles } from "lucide-react";
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
@@ -98,6 +98,23 @@ function useInViewOnce<T extends HTMLElement>() {
   }, [entered]);
 
   return { ref, entered };
+}
+
+function useRingReplay(reducedMotion: boolean) {
+  const [replay, setReplay] = useState(0);
+  const [resetting, setResetting] = useState(false);
+  const trigger = () => {
+    if (reducedMotion) return;
+    setResetting(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => { setResetting(false); setReplay((n) => n + 1); }));
+  };
+  const clickProps = {
+    role: "button" as const,
+    tabIndex: 0,
+    onClick: trigger,
+    onKeyDown: (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); trigger(); } },
+  };
+  return { replay, resetting, clickProps };
 }
 
 function useCountUp(target: number, active: boolean, duration: number) {
@@ -229,25 +246,28 @@ const HOW_AREA_COLORS: Record<AreaId, string> = {
 
 function HowRoadmapBars() {
   const { ref, entered } = useInViewOnce<HTMLDivElement>();
-  return <div ref={ref}><RoadmapBars compact entered={entered} /></div>;
+  const { replay, clickProps } = useRingReplay(useReducedMotion());
+  return <div ref={ref} className={`how-chart-click${replay > 0 ? " how-chart-replay" : ""}`} {...clickProps}><RoadmapBars key={replay} compact entered={entered} className="how-chart-box" /></div>;
 }
 
 function HowReadinessDonut() {
   const { t, lang } = useI18n();
   const { ref, entered } = useInViewOnce<HTMLDivElement>();
-  const value = useCountUp(73, entered, 1100);
   const reducedMotion = useReducedMotion();
+  const { replay, resetting, clickProps } = useRingReplay(reducedMotion);
+  const drawn = entered && !resetting;
+  const value = useCountUp(73, drawn, 1100);
   const r = 44;
   const c = 2 * Math.PI * r;
   const seg = c / 3;
   return (
-    <div ref={ref} className="relative size-[104px]">
-      <svg width={104} height={104} viewBox="0 0 104 104">
+    <div ref={ref} className={`how-ring-click relative size-[104px]${resetting ? " how-ring-resetting" : ""}`} {...clickProps}>
+      <svg key={replay} width={104} height={104} viewBox="0 0 104 104" className={replay > 0 ? "how-ring-spin" : undefined}>
         {(["var(--navigator-teal)", "var(--navigator-light-teal)", "var(--navigator-gold)"] as const).map((color, i) => (
           <circle key={color} cx={52} cy={52} r={r} fill="none" stroke={color} strokeWidth={12}
-            strokeDasharray={`${entered ? seg - 4 : 0} ${entered ? c - seg + 4 : c}`}
+            className="how-ring-seg" strokeDasharray={`${drawn ? seg - 4 : 0} ${drawn ? c - seg + 4 : c}`}
             strokeDashoffset={-seg * i} transform="rotate(-90 52 52)"
-            style={{ transition: `stroke-dasharray ${reducedMotion ? 0 : 1100}ms ease-out` }} />
+            style={{ transition: resetting ? "none" : `stroke-dasharray ${reducedMotion ? 0 : 1100}ms ease-out` }} />
         ))}
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center leading-tight">
@@ -262,15 +282,17 @@ function HowRing({ size, stroke, value, color, label }: { size: number; stroke: 
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const { ref, entered } = useInViewOnce<HTMLDivElement>();
-  const displayedValue = useCountUp(value, entered, 1100);
   const reducedMotion = useReducedMotion();
+  const { replay, resetting, clickProps } = useRingReplay(reducedMotion);
+  const drawn = entered && !resetting;
+  const displayedValue = useCountUp(value, drawn, 1100);
   const { lang } = useI18n();
   return (
     <div ref={ref} className="flex min-w-0 flex-col items-center gap-1">
-      <div className="relative">
-        <svg width={size} height={size}>
+      <div className={`how-ring-click relative${resetting ? " how-ring-resetting" : ""}`} {...clickProps}>
+        <svg key={replay} width={size} height={size} className={replay > 0 ? "how-ring-spin" : undefined}>
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#E3E9EB" strokeWidth={stroke} />
-          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={entered ? c - (c * value) / 100 : c} transform={`rotate(-90 ${size / 2} ${size / 2})`} style={{ transition: `stroke-dashoffset ${reducedMotion ? 0 : 1100}ms ease-out` }} />
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} className="how-ring-seg" strokeDashoffset={drawn ? c - (c * value) / 100 : c} transform={`rotate(-90 ${size / 2} ${size / 2})`} style={{ transition: resetting ? "none" : `stroke-dashoffset ${reducedMotion ? 0 : 1100}ms ease-out` }} />
         </svg>
         <span className="absolute inset-0 flex items-center justify-center text-[11px] font-bold" aria-label={label}>{localizeNumber(displayedValue, lang)}</span>
       </div>
@@ -322,7 +344,7 @@ function Landing() {
         </section>
 
         {/* How it works */}
-        <section id="how-it-works" className="border-y border-border/70 bg-muted/40">
+        <section id="how-it-works" className="app-how border-y border-border/70 bg-muted/40">
           <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-20">
             <h2 className="text-2xl md:text-3xl">{t("how.title")}</h2>
             <ol className="how-grid mt-8">
@@ -352,7 +374,7 @@ function Landing() {
                             <span className="min-w-0">{t("start.chooseCity")}</span><ChevronDown className="size-4 shrink-0" style={{ color: "#CB902C" }} />
                           </div>
                           {([["start.city.Helsinki", "#02808A"], ["start.city.Espoo", "#6B8E3A"], ["start.city.Vantaa", "#CB902C"], ["start.city.Tampere", "#3AC8C3"]] as const).map(([key, color]) => (
-                            <div key={key} className="flex min-w-0 items-center gap-2 rounded-lg bg-card px-3 py-2 text-[13px]">
+                            <div key={key} className="how-tile how-city flex min-w-0 items-center gap-2 px-3 py-2 text-[13px]">
                               <span className="size-[10px] shrink-0 rounded-full" style={{ background: color }} />
                               <span className="min-w-0">{t(key)}</span>
                             </div>
@@ -371,7 +393,7 @@ function Landing() {
                             <span className="min-w-0 rounded-full px-3 py-1 text-[12px] font-bold" style={{ background: "#FBF1DE", color: "#9A6B16" }}>{t("start.choose.info.title")}</span>
                           </div>
                           <HowRoadmapBars />
-                          <div className="flex min-w-0 items-center gap-2 rounded-lg bg-card px-3 py-2 text-[12px]" style={{ borderInlineStart: "4px solid #6B8E3A" }}>
+                          <div className="how-tile how-city how-tile-lift flex min-w-0 items-center gap-2 px-3 py-2 text-[12px]">
                             <Clock className="size-3.5 shrink-0" style={{ color: "#6B8E3A" }} />
                             <span className="min-w-0 flex-1">{mockStepTitle("dvv-id-code", lang, t)}</span>
                             <span className="shrink-0 rounded bg-[var(--institution-tint)] px-1 font-semibold text-[var(--institution-purple)]">DVV</span>
@@ -379,10 +401,10 @@ function Landing() {
                         </div>
                       ) : (
                         <div className="flex flex-col items-center gap-3">
-                          <HowReadinessDonut />
+                          <div className="how-tile how-score-tile"><HowReadinessDonut /></div>
                           <div className="grid w-full grid-cols-3 gap-2">
                             {([["dash.dim1", 65, "#02808A"], ["dash.dim2", 74, "#3AC8C3"], ["dash.dim3", 81, "#CB902C"]] as const).map(([key, value, color]) => (
-                              <div key={key} className="flex min-w-0 flex-col items-center gap-1">
+                              <div key={key} className="how-tile how-score-tile how-dim-tile flex min-w-0 flex-col items-center gap-1">
                                 <HowRing size={42} stroke={5} value={value} color={color} label={localizeNumber(value, lang)} />
                                 <span className="text-center text-[10.5px] font-semibold leading-tight text-muted-foreground" style={{ overflowWrap: "anywhere" }}>{t(key)}</span>
                               </div>
@@ -463,6 +485,7 @@ function Landing() {
               <div className="home-price-tiles" role="group" aria-label={t("checkout.planChoose")}>
                 {(["30", "90"] as const).map((duration) => (
                   <Button key={duration} type="button" variant="outline" aria-pressed={pricingDuration === duration} onClick={() => setPricingDuration(duration)} className="home-price-tile">
+                    {pricingDuration === duration ? <span className="home-price-tile-check" aria-hidden><Check className="size-3.5" strokeWidth={3} /></span> : null}
                     <span className="text-[22px] font-medium"><bdi>{t(duration === "30" ? "checkout.plan30Price" : "checkout.plan90Price")}</bdi></span>
                     <span className="text-xs">{t(duration === "30" ? "pricing.access30" : "pricing.access90")}</span>
                     <span className={`home-price-saving ${duration === "30" ? "invisible" : ""}`} aria-hidden={duration === "30"}>{t("pricing.save17")}</span>

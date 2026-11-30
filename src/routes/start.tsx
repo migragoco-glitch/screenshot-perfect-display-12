@@ -250,7 +250,7 @@ function StartScreen() {
               {QUICK_CITIES.map(({ city, color }) => {
                 const active = state.municipality === city;
                 return <button type="button" key={city} aria-pressed={active} onClick={() => update({ municipality: city, region: ["Helsinki", "Espoo", "Vantaa"].includes(city) ? "helsinki" : "elsewhere" })}
-                  className="rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors duration-200 ease-out hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="depth-pill rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors duration-200 ease-out hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2"
                   style={{ borderColor: active ? "var(--navigator-navy)" : `color-mix(in srgb, ${color} 40%, transparent)`, borderWidth: active ? 2 : 1, background: tint(color, active ? 20 : 12), outlineColor: color }}>
                   {t(`start.city.${city}`)}
                 </button>;
@@ -278,7 +278,7 @@ function StartScreen() {
                 return <Button type="button" key={area.id} variant="outline" aria-pressed={active} onClick={() => {
                   setAreas((current) => active ? current.filter((id) => id !== area.id) : [...current, area.id]);
                   setAreaError(false);
-                }} style={{ "--start-area-color": chipColor } as React.CSSProperties} className="start-area relative h-auto flex flex-col items-start justify-start gap-3 whitespace-normal rounded-2xl p-5 text-start">
+                }} style={{ "--start-area-color": chipColor } as React.CSSProperties} className="start-area depth-tile relative h-auto flex flex-col items-start justify-start gap-3 whitespace-normal rounded-2xl p-5 text-start">
                   {active ? (
                     <span aria-hidden="true" className="start-area-check absolute top-3.5 end-3.5 flex size-6 items-center justify-center rounded-full"><Check className="size-3.5 stroke-[3]" /></span>
                   ) : <span aria-hidden="true" className="absolute top-3.5 end-3.5 size-6 rounded-full border-2 border-muted-foreground/30" />}
@@ -341,7 +341,7 @@ function StartScreen() {
                   <div role="group" aria-label={t("start.route.label")} className="mt-5">
                     <p className="text-sm font-semibold">{t("start.route.label")}</p>
                     <div className="mt-3 flex flex-wrap gap-3">
-                      {(["eu", "nordic", "noneu"] as const).map((route) => <Button type="button" key={route} variant="secondary" aria-pressed={effectiveRoute === route} onClick={() => update({ route, startAnsweredIds: recordStartAnswer(state.startAnsweredIds, 2) })} className="start-option h-auto whitespace-normal rounded-full px-6 py-3 text-start text-sm font-bold">{t(`start.route.${route}`)}</Button>)}
+                      {(["eu", "nordic", "noneu"] as const).map((route) => <Button type="button" key={route} variant="secondary" aria-pressed={effectiveRoute === route} onClick={() => update({ route, startAnsweredIds: recordStartAnswer(state.startAnsweredIds, 2) })} className="start-option depth-tile h-auto whitespace-normal rounded-full px-6 py-3 text-start text-sm font-bold">{t(`start.route.${route}`)}</Button>)}
                     </div>
                     {state.route === undefined && effectiveRoute ? <p className="mt-3 text-sm text-muted-foreground">{t("start.route.suggested")}</p> : null}
                     {effectiveRoute === undefined ? <p className="mt-3 text-sm text-muted-foreground">{t("start.route.choose")}</p> : null}
@@ -364,7 +364,7 @@ function StartScreen() {
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {([{ view: "info", color: "var(--navigator-light-teal)", Icon: ListChecks }, { view: "road", color: "var(--navigator-gold)", Icon: RouteIcon }] as const).map(({ view, color, Icon }) => (
                 <button type="button" key={view} onClick={() => setStage(view)}
-                  className="start-option flex min-h-24 w-full items-center gap-4 rounded-[20px] border p-5 text-start">
+                  className="start-option depth-tile flex min-h-24 w-full items-center gap-4 rounded-[20px] border p-5 text-start">
                   <span className="flex size-[52px] shrink-0 items-center justify-center rounded-2xl text-white" style={{ background: color, boxShadow: `0 6px 16px -4px color-mix(in srgb, ${color} 55%, transparent)` }}><Icon className="size-6" aria-hidden /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-bold">{t(`start.choose.${view}.title`)}</span>
