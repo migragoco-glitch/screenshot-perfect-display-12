@@ -257,7 +257,7 @@ export const en = {
 
   "hero.title": "Readiness assessment, a personal roadmap and progress tracking for starting life in a new country",
   "hero.sub":
-    "Migration, especially when you are not familiar with the language, laws, institutions and administrative procedures of your destination, can bring confusion and difficult decisions. Relying on incomplete or incorrect information can lead to wrong choices, wasted time and money, and emotional strain for you and your family.",
+    "Migration, especially when you are not familiar with the language, laws and administrative procedures of your destination, can bring confusion and difficult decisions. Relying on incomplete or incorrect information can also waste time and money. MigraGo helps you know where to start: understand your needs and priorities, find the actions that fit your situation, from residence and housing to tax and work, and follow your path through preparation, settlement and social integration with a personal roadmap. You don't need prior familiarity with the destination country's language. Start from anywhere with the free version.",
   "hero.eyebrow": "A step-by-step guide from preparation to settlement and social integration",
   "hero.sub2": "MigraGo helps you, without needing prior familiarity with the destination country's language and from anywhere, in a short time and with a free option, reach reliable information that fits your situation, identify the actions relevant to your needs, from residence and housing to tax and work, and begin your settlement and social integration with a personal roadmap.",
   "hero.tagline": "From reliable information to practical actions, with a roadmap that fits your situation.",
@@ -1231,7 +1231,7 @@ export const fa: Record<keyof typeof en, string> = {
 
   "hero.title": "ارزیابی آمادگی، نقشهٔ راه شخصی و پیگیری پیشرفت شما برای شروع زندگی در کشور جدید",
   "hero.sub":
-    "مهاجرت، به‌ویژه زمانی که با زبان، قوانین، نهادها و رویه‌های اداری مقصد آشنا نیستید، می‌تواند با سردرگمی و دشواری در تصمیم‌گیری همراه باشد. اتکا به اطلاعات ناقص یا نادرست ممکن است به انتخاب مسیرهای اشتباه، اتلاف وقت و هزینه و فشار روانی برای شما و خانواده‌تان منجر شود.",
+    "مهاجرت، به‌ویژه وقتی با زبان، قوانین و رویه‌های اداری کشور مقصد آشنا نیستید، می‌تواند با سردرگمی و تصمیم‌گیری‌های دشوار همراه باشد. اتکا به اطلاعات ناقص یا نادرست نیز ممکن است باعث اتلاف وقت و هزینه شود. میگراگو به شما کمک می‌کند بدانید از کجا شروع کنید: نیازها و اولویت‌های خود را بشناسید، اقدامات متناسب با شرایطتان، از اقامت و مسکن تا مالیات و کار، را پیدا کنید و با یک نقشهٔ راه شخصی، مسیر آمادگی، استقرار و ادغام اجتماعی خود را دنبال کنید. برای استفاده از میگراگو نیازی به آشنایی با زبان کشور مقصد ندارید. از هر کجا، با نسخهٔ رایگان شروع کنید.",
   "hero.eyebrow": "راهنمای قدم‌به‌قدم از آمادگی تا استقرار و ادغام اجتماعی",
   "hero.sub2": "میگراگو به شما کمک می‌کند بدون نیاز به آشنایی قبلی با زبان کشور مقصد و از هر کجا، در زمانی کوتاه و با امکان استفاده رایگان، به اطلاعات معتبر و متناسب با شرایط خود دسترسی پیدا کنید، اقدامات مرتبط با نیازهایتان، از اقامت و مسکن تا مالیات و کار، را بشناسید و با یک نقشهٔ راه شخصی، مسیر استقرار و ادغام اجتماعی خود را آغاز کنید.",
   "hero.tagline": "از اطلاعات معتبر تا اقدامات عملی؛ با نقشهٔ راهی متناسب با شرایط شما.",

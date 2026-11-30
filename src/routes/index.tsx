@@ -303,7 +303,6 @@ function Landing() {
                 </h1>
                 <div className="home-hero-paragraphs mt-6">
                   <p className="text-base leading-relaxed text-muted-foreground md:text-lg">{t("hero.sub")}</p>
-                  <p className="text-base leading-relaxed text-muted-foreground md:text-lg">{t("hero.sub2")}</p>
                 </div>
                 <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                   <Button asChild className="home-hero-button home-hero-primary group h-auto rounded-full px-6 py-3.5 text-sm font-semibold shadow-[var(--shadow-card)]">
