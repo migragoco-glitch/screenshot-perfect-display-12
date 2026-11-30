@@ -122,7 +122,7 @@ export function QuestionField({ question: q, index, answer, onChange, levelColor
                 onClick={readOnly ? undefined : () => onChange?.({ value: i })}
                 style={selected === i ? fillStyle : undefined}
                 className={cn(
-                  "rounded-2xl border px-4 py-3 text-start text-sm font-medium shadow-[inset_0_1px_2px_rgba(11,37,69,0.05)] transition-all duration-200 ease-out enabled:hover:shadow-[0_0_0_3px_rgba(42,144,143,0.14),inset_0_1px_2px_rgba(11,37,69,0.05)]",
+                  "depth-tile rounded-2xl border px-4 py-3 text-start text-sm font-medium shadow-[inset_0_1px_2px_rgba(11,37,69,0.05)] transition-all duration-200 ease-out enabled:hover:shadow-[0_0_0_3px_rgba(42,144,143,0.14),inset_0_1px_2px_rgba(11,37,69,0.05)]",
                   selected === i
                     ? "border-secondary bg-secondary/12 text-foreground ring-1 ring-secondary/40"
                     : "border-border bg-background enabled:hover:border-secondary/40",
@@ -172,7 +172,7 @@ export function QuestionField({ question: q, index, answer, onChange, levelColor
                     onChange?.({ value: next });
                   }}
                   className={cn(
-                    "rounded-2xl border px-4 py-3 text-start text-sm font-medium shadow-[inset_0_1px_2px_rgba(11,37,69,0.05)] transition-all duration-200 ease-out enabled:hover:shadow-[0_0_0_3px_rgba(42,144,143,0.14),inset_0_1px_2px_rgba(11,37,69,0.05)]",
+                    "depth-tile rounded-2xl border px-4 py-3 text-start text-sm font-medium shadow-[inset_0_1px_2px_rgba(11,37,69,0.05)] transition-all duration-200 ease-out enabled:hover:shadow-[0_0_0_3px_rgba(42,144,143,0.14),inset_0_1px_2px_rgba(11,37,69,0.05)]",
                     active
                       ? "border-secondary bg-secondary/12 ring-1 ring-secondary/40"
                       : "border-border bg-background enabled:hover:border-secondary/40",
@@ -249,7 +249,7 @@ export function QuestionField({ question: q, index, answer, onChange, levelColor
                       onChange?.({ value: selected, detail: String(i) });
                     }}
                     className={cn(
-                      "rounded-2xl border px-4 py-3 text-start text-sm font-medium shadow-[inset_0_1px_2px_rgba(11,37,69,0.05)] transition-all duration-200 ease-out enabled:hover:shadow-[0_0_0_3px_rgba(42,144,143,0.14),inset_0_1px_2px_rgba(11,37,69,0.05)]",
+                      "depth-tile rounded-2xl border px-4 py-3 text-start text-sm font-medium shadow-[inset_0_1px_2px_rgba(11,37,69,0.05)] transition-all duration-200 ease-out enabled:hover:shadow-[0_0_0_3px_rgba(42,144,143,0.14),inset_0_1px_2px_rgba(11,37,69,0.05)]",
                       active
                         ? "border-secondary bg-secondary/12 text-foreground ring-1 ring-secondary/40"
                         : "border-border bg-background enabled:hover:border-secondary/40",
