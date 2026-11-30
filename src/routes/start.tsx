@@ -151,7 +151,7 @@ function StartScreen() {
     if (restored && hydrated && state.consent) saveSession(areas, stage);
   }, [areas, stage, restored, hydrated, state.consent]);
   useEffect(() => {
-    if (hydrated && !state.consent) void navigate({ to: "/consent", search: { next: "start" } });
+    if (hydrated && !state.consent) void navigate({ to: "/consent", search: { next: "start" }, replace: true });
   }, [hydrated, state.consent, navigate]);
 
   const selectedAreas = AREAS.filter((area) => areas.includes(area.id));
@@ -256,9 +256,12 @@ function StartScreen() {
                 </button>;
               })}
             </div>
+            <div className="flex flex-wrap items-end gap-3">
+              <Button type="button" variant="outline" className={GHOST_BTN} onClick={() => void navigate({ to: "/" })}><ArrowLeft className="rtl:rotate-180" />{t("common.back")}</Button>
             <Button type="button" variant="secondary" className={cn(PRIMARY_BTN, "mt-6 shadow-[var(--shadow-card)]")} disabled={!state.municipality} onClick={() => setStage("areas")}>
               {t("common.continue")}<ArrowRight className="rtl:rotate-180" />
             </Button>
+            </div>
           </div></section>
         ) : null}
         {stage === "areas" ? (
