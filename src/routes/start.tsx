@@ -246,13 +246,14 @@ function StartScreen() {
               <option value="" disabled>{t("start.chooseCity")}</option>
               {MUNICIPALITIES.map((city) => <option key={city} value={city}>{t(`start.city.${city}`)}</option>)}
             </select>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {QUICK_CITIES.map(({ city, color }) => {
                 const active = state.municipality === city;
                 return <button type="button" key={city} aria-pressed={active} onClick={() => update({ municipality: city, region: ["Helsinki", "Espoo", "Vantaa"].includes(city) ? "helsinki" : "elsewhere" })}
-                  className="depth-pill rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors duration-200 ease-out hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2"
-                  style={{ borderColor: active ? "var(--navigator-navy)" : `color-mix(in srgb, ${color} 40%, transparent)`, borderWidth: active ? 2 : 1, background: tint(color, active ? 20 : 12), outlineColor: color }}>
+                  className="start-area start-city depth-tile relative flex min-h-[56px] items-center justify-start rounded-2xl py-3 ps-4 pe-12 text-start text-sm font-bold"
+                  style={{ "--start-area-color": color } as React.CSSProperties}>
                   {t(`start.city.${city}`)}
+                  {active ? <span aria-hidden="true" className="start-area-check absolute top-1/2 end-3 flex size-6 -translate-y-1/2 items-center justify-center rounded-full"><Check className="size-3.5 stroke-[3]" /></span> : <span aria-hidden="true" className="absolute top-1/2 end-3 size-6 -translate-y-1/2 rounded-full border-2 border-muted-foreground/30" />}
                 </button>;
               })}
             </div>
