@@ -394,9 +394,9 @@ export const en = {
 
   "consent.title": "Before you start: data & consent",
   "consent.p1":
-    "This assessment collects structured information about your legal status, education and career, financial capacity, psychological readiness, legal history and your Finland strategy. It is used for one purpose only: to calculate your integration-readiness profile and to personalize your roadmap.",
+    "To build information and a roadmap that fit you, MigraGo asks for your city, the areas you choose, and a few short answers about your situation (such as nationality, length of stay, family and work). These answers are used for this purpose only.",
   "consent.p2":
-    "The visa-refusal question and the immigration-violation / unauthorized-overstay question are answered on a fixed-choice basis. Where an optional free-text reason is offered, it is used only for roadmap personalization and is never shared with government authorities.",
+    "MigraGo does not replace legal advice or official authorities and does not guarantee residence or any outcome. It does not verify your answers: the results rely entirely on what you enter, and you are responsible for their accuracy.",
   "consent.p3":
     "MigraGo does not replace legal advice or official authorities, and does not guarantee residence or integration outcomes. You can request deletion of all of your data at any time from the Account tab of the dashboard or from the start page.",
   "consent.selfReport":
@@ -408,10 +408,10 @@ export const en = {
   "q.inconsistencyOk": "My answers are correct — continue",
   "consent.privacy": "Read the short privacy note",
   "consent.privacyBody":
-    "Your answers and score history are stored only in your browser, on your device, to show how your profile evolves. No answer is sold, shared with authorities, or used to identify you. Deleting your data permanently removes your answers, scores and roadmap from this device.",
+    "Your answers are stored only in this browser, on this device. They are not sold or shared with authorities, and you can delete them from this device at any time.",
   "consent.check":
-    "I have read the above and consent to MigraGo processing these answers, including sensitive-adjacent details, to generate my profile and roadmap (GDPR Art. 6/9 lawful basis).",
-  "consent.continue": "I consent — start the assessment",
+    "I have read the above and agree to MigraGo processing these answers to prepare my information and personal roadmap.",
+  "consent.continue": "I consent and continue",
   "consent.back": "Back",
   "region.label": "Which area of Finland are you planning to settle in?",
   "region.optional": "Optional — you can skip this. It does not affect your score.",
@@ -1365,9 +1365,9 @@ export const fa: Record<keyof typeof en, string> = {
 
   "consent.title": "پیش از شروع: داده‌ها و رضایت آگاهانه",
   "consent.p1":
-    "این ارزیابی اطلاعاتی ساختارمند دربارهٔ وضعیت حقوقی، تحصیلات و سابقهٔ شغلی، توان مالی، آمادگی روانی، سابقهٔ حقوقی و راهبرد شما برای فنلاند گردآوری می‌کند. این داده‌ها تنها برای یک هدف به کار می‌رود: محاسبهٔ پروفایل آمادگی ادغام شما و شخصی‌سازی نقشه‌راه.",
+    "میگراگو برای ساختن اطلاعات و نقشهٔ راه مناسب شما، شهر، زمینه‌های انتخابی و چند پاسخ کوتاه دربارهٔ وضعیت‌تان (مثل ملیت، مدت اقامت، خانواده و اشتغال) را می‌پرسد. این پاسخ‌ها فقط برای همین هدف استفاده می‌شود.",
   "consent.p2":
-    "پرسش مربوط به ریجکتی ویزا و پرسش مربوط به تخلف مهاجرتی / اقامت غیرمجاز صرفاً به‌صورت گزینه‌ای پاسخ داده می‌شوند. در مواردی که شرح اختیاری متنی ارائه شود، تنها برای شخصی‌سازی نقشه‌راه استفاده می‌گردد و هرگز با مراجع دولتی به اشتراک گذاشته نمی‌شود.",
+    "میگراگو جایگزین مشاورهٔ حقوقی یا مراجع رسمی نیست و تضمینی برای اقامت یا نتیجه نمی‌دهد. صحت پاسخ‌ها را بررسی نمی‌کند؛ نتیجه کاملاً بر پایهٔ پاسخ‌های شماست و مسئولیت درستی آن‌ها با خود شماست.",
   "consent.p3":
     "میگراگو جایگزین مشاورهٔ حقوقی یا مراجع رسمی نیست و تضمینی برای اقامت یا نتیجهٔ ادغام نمی‌دهد. شما می‌توانید در هر زمان از تب «حساب کاربری» داشبورد یا از صفحهٔ شروع، حذف کامل داده‌های خود را درخواست کنید.",
   "consent.selfReport":
@@ -1379,9 +1379,9 @@ export const fa: Record<keyof typeof en, string> = {
   "q.inconsistencyOk": "پاسخ‌هایم درست است — ادامه",
   "consent.privacy": "مطالعهٔ یادداشت کوتاه حریم خصوصی",
   "consent.privacyBody":
-    "پاسخ‌ها و تاریخچهٔ نمرهٔ شما فقط در مرورگر خودتان و روی همین دستگاه ذخیره می‌شود تا روند تحول پروفایل‌تان را نشان دهد. هیچ پاسخی فروخته نمی‌شود، با مراجع دولتی به اشتراک گذاشته نمی‌شود و برای شناسایی شما به کار نمی‌رود. حذف داده‌ها، پاسخ‌ها، نمرات و نقشهٔ راه شما را برای همیشه از همین دستگاه پاک می‌کند.",
+    "پاسخ‌های شما فقط در مرورگر همین دستگاه ذخیره می‌شود، فروخته یا با مراجع دولتی به اشتراک گذاشته نمی‌شود و هر زمان می‌توانید آن را از همین دستگاه حذف کنید.",
   "consent.check":
-    "متن بالا را خوانده‌ام و رضایت می‌دهم که میگراگو این پاسخ‌ها، از جمله جزئیات نزدیک به دادهٔ حساس، را برای تولید پروفایل و نقشه‌راه من پردازش کند (مبنای قانونی مواد ۶ و ۹ مقررات GDPR).",
+    "متن بالا را خوانده‌ام و با پردازش این پاسخ‌ها توسط میگراگو برای تهیهٔ اطلاعات و نقشهٔ راه شخصی‌ام موافقم.",
   "consent.continue": "رضایت می‌دهم و ادامه می‌دهم",
   "consent.back": "بازگشت",
   "region.label": "قصد دارید در کدام منطقهٔ فنلاند ساکن شوید؟",

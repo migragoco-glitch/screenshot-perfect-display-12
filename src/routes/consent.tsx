@@ -37,7 +37,6 @@ function ConsentScreen() {
   const navigate = useNavigate();
   const { upgrade, next } = Route.useSearch();
   const [checked, setChecked] = useState(false);
-  const [showPrivacy, setShowPrivacy] = useState(false);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -53,22 +52,8 @@ function ConsentScreen() {
             <p className="rounded-2xl border border-[var(--plum)]/40 bg-[var(--plum)]/10 p-4 text-foreground">
               {t("consent.p2")}
             </p>
-            <p>{t("consent.p3")}</p>
-            <p>{t("consent.selfReport")}</p>
+            <p>{t("consent.privacyBody")}</p>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setShowPrivacy((v) => !v)}
-            className="mt-5 text-sm font-semibold text-[var(--plum)] underline decoration-[var(--plum)] underline-offset-4 hover:opacity-85 dark:text-foreground"
-          >
-            {t("consent.privacy")}
-          </button>
-          {showPrivacy ? (
-            <p className="rise-in mt-3 rounded-2xl bg-muted p-4 text-xs leading-relaxed text-muted-foreground">
-              {t("consent.privacyBody")}
-            </p>
-          ) : null}
 
           <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border border-border bg-card p-4">
             <input
