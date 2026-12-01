@@ -317,7 +317,7 @@ function Landing() {
         <section className="home-hero-section border-b border-border/70">
           <div className="pe-3 pt-[24px] pb-16 md:pe-6 md:pt-[40px] md:pb-24">
             <div className="home-hero-stack">
-              <div className="home-hero-plate rounded-2xl" aria-hidden />
+              <div className="home-hero-plate rounded-[20px]" aria-hidden />
               <div className="glass-card home-hero-front relative rounded-3xl p-6 text-center md:p-8">
                 <p className="home-hero-eyebrow mt-4">{t("hero.eyebrow")}</p>
                 <h1 className="text-3xl leading-[1.08] md:text-5xl">
