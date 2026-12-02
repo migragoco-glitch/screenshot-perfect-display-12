@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Building2, CalendarDays, ChartLine, Check, ChevronDown, ClipboardCheck, Clock, Crown, Gift, Landmark, Route as RouteIcon, UserRoundCheck, Hourglass, Sparkles } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, ChartLine, Check, ChevronDown, ClipboardCheck, Clock, Crown, Gift, Landmark, Route as RouteIcon, UserRoundCheck, Hourglass, Sparkles, ExternalLink } from "lucide-react";
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
 import { AppHeader, SiteFooter } from "@/components/BrandHeader";
 import { FoundersCircleModal } from "@/components/FeedbackWidgets";
@@ -335,6 +335,12 @@ function Landing() {
                   </Button>
                   <span className="text-xs text-muted-foreground">{t("hero.time")}</span>
                 </div>
+                <p className="mt-4 text-sm text-muted-foreground text-center">
+                  {t("hero.helpText")}{" "}
+                  <a href={lang === "fa" ? "https://www.migrago.fi/fa#demo-video" : "https://www.migrago.fi/#demo-video"} target="_blank" rel="noopener noreferrer" className="text-secondary font-semibold underline underline-offset-4 hover:opacity-80">
+                    {t("hero.helpLink")} <ExternalLink className="inline size-3.5" aria-hidden />
+                  </a>
+                </p>
                 <div className="home-hero-closing mt-6 rounded-[10px] border border-border p-4">
                   <p className="text-base font-semibold text-foreground md:text-lg">{t("hero.tagline")}</p>
                 </div>
