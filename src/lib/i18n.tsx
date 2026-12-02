@@ -526,7 +526,7 @@ export const en = {
 
   "footer.legal":
     "MigraGo does not replace legal advice or official authorities, and does not guarantee residence or integration outcomes.",
-  "footer.rights": "© MigraGo",
+  "footer.rights": "© 2026 MigraGo",
   "footer.tagline": "MigraGo – from before arrival to lasting integration",
   "footer.description":
     "A step-by-step guide to settlement and social integration for starting life in a new country. From reliable information to practical actions, with a roadmap that fits your situation.",
@@ -1497,7 +1497,7 @@ export const fa: Record<keyof typeof en, string> = {
 
   "footer.legal":
     "میگراگو جایگزین مشاورهٔ حقوقی یا مراجع رسمی نیست و تضمینی برای اقامت یا نتیجهٔ ادغام ارائه نمی‌دهد.",
-  "footer.rights": "© میگراگو",
+  "footer.rights": "© ۲۰۲۶ میگراگو",
   "footer.tagline": "میگراگو – پیش از ورود تا ادغام پایدار",
   "footer.description":
     "راهنمای قدم‌به‌قدم استقرار و ادغام اجتماعی برای شروع زندگی در کشور جدید. از اطلاعات معتبر تا اقدامات عملی، با نقشه‌راهی متناسب با شرایط شما.",
