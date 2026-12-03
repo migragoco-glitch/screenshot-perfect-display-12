@@ -154,8 +154,8 @@ const KNOWLEDGE_TABLE_BASE: KnowledgeEntryBase[] = [
       fa: "یک پروندهٔ توضیحی مستند برای سابقهٔ مهاجرتی خود آماده کنید",
     },
     detail: {
-      en: "Collect decisions, dates and any corrective steps taken. A clear, document-backed account reduces processing delays; consult a licensed legal adviser before filing.",
-      fa: "تصمیم‌ها، تاریخ‌ها و اقدامات اصلاحی انجام‌شده را گردآوری کنید. شرحی روشن و مستند، تأخیر در بررسی را کاهش می‌دهد؛ پیش از ثبت درخواست با مشاور حقوقی دارای مجوز مشورت کنید.",
+      en: "Collect decisions, dates and any corrective steps taken. A clear, document-backed account reduces processing delays; consult a licensed legal professional before filing.",
+      fa: "تصمیم‌ها، تاریخ‌ها و اقدامات اصلاحی انجام‌شده را گردآوری کنید. شرحی روشن و مستند، تأخیر در بررسی را کاهش می‌دهد؛ پیش از ثبت درخواست با متخصص حقوقی دارای مجوز مشورت کنید.",
     },
   },
   {
@@ -311,12 +311,12 @@ const KNOWLEDGE_TABLE_BASE: KnowledgeEntryBase[] = [
     priority: "normal",
     requires: ["helsinki_region"],
     title: {
-      en: "Book a one-stop settlement advisory session",
-      fa: "یک جلسهٔ مشاورهٔ یکجای استقرار رزرو کنید",
+      en: "Get information and advice at International House Helsinki",
+      fa: "از International House Helsinki اطلاعات و مشاوره بگیرید",
     },
     detail: {
-      en: "One visit covers registration guidance, tax, social insurance and employment advice for newcomers in the capital region.",
-      fa: "در یک مراجعه، راهنمایی ثبت‌نام، مالیات، بیمهٔ اجتماعی و مشاورهٔ اشتغال برای تازه‌واردان منطقهٔ پایتخت ارائه می‌شود.",
+      en: "International House Helsinki offers general information and advice on all Helsinki City services and immigration related matters. The service is free of charge, confidential and available in several languages.",
+      fa: "International House Helsinki اطلاعات و مشاورهٔ عمومی دربارهٔ همهٔ خدمات شهر هلسینکی و موضوعات مرتبط با مهاجرت را رایگان، محرمانه و به چند زبان ارائه می‌دهد.",
     },
   },
   {
@@ -327,12 +327,12 @@ const KNOWLEDGE_TABLE_BASE: KnowledgeEntryBase[] = [
     priority: "normal",
     requires: ["outside_helsinki"],
     title: {
-      en: "Book a settlement advisory session with your municipality or employment area",
-      fa: "یک جلسهٔ مشاورهٔ استقرار با شهرداری یا منطقهٔ اشتغال محل سکونت خود رزرو کنید",
+      en: "Request your initial assessment from your municipality or TE Office",
+      fa: "ارزیابی اولیه (initial assessment) را از شهرداری یا اداره اشتغال (TE) درخواست کنید",
     },
     detail: {
-      en: "Local municipality and employment area services advise on registration, taxation, social insurance and job seeking for newcomers.",
-      fa: "خدمات شهرداری و منطقهٔ اشتغال محل سکونت، در زمینهٔ ثبت‌نام، مالیات، بیمهٔ اجتماعی و کاریابی به تازه‌واردان مشاوره می‌دهند.",
+      en: "The initial assessment helps you find the services that support your integration.",
+      fa: "ارزیابی اولیه به شما کمک می‌کند خدمات مناسب برای ادغام خود را پیدا کنید.",
     },
   },
   {
@@ -510,8 +510,8 @@ const KNOWLEDGE_TABLE_BASE: KnowledgeEntryBase[] = [
       fa: "یک روتین حمایتی محلی بسازید و خدمات سلامت روان را بشناسید",
     },
     detail: {
-      en: "Low-threshold counselling exists in every municipality; scheduling contact before a crisis is part of a realistic integration plan.",
-      fa: "خدمات مشاورهٔ کم‌آستانه در همهٔ شهرداری‌ها وجود دارد؛ برنامه‌ریزی تماس پیش از بحران، بخشی از یک طرح ادغام واقع‌بینانه است.",
+      en: "If you have a municipality of residence, your local health and social services centre can discuss what kind of support would suit you best; MIELI's crisis helpline is also available.",
+      fa: "اگر شهر محل سکونت ثبت‌شده دارید، مرکز بهداشت و خدمات اجتماعی محل شما می‌تواند دربارهٔ مناسب‌ترین نوع حمایت با شما گفت‌وگو کند؛ خط بحران MIELI هم در دسترس است.",
     },
   },
   {
@@ -644,11 +644,11 @@ const ACTION_METADATA: Record<string, { dependency: Bilingual; completionConditi
   },
   "ihh-onboarding": {
     dependency: D("A confirmed destination in the Helsinki region.", "مقصد تأییدشده در منطقهٔ هلسینکی."),
-    completionCondition: D("The advisory appointment is completed and next steps are recorded.", "جلسهٔ مشاوره انجام و گام‌های بعدی ثبت شده باشند."),
+    completionCondition: D("You have visited or contacted International House Helsinki and recorded your next steps.", "به International House Helsinki مراجعه یا تماس گرفته‌اید و گام‌های بعدی را ثبت کرده‌اید."),
   },
   "municipal-onboarding": {
     dependency: D("A confirmed municipality or employment area outside the Helsinki region.", "شهرداری یا منطقهٔ اشتغال تأییدشده خارج از منطقهٔ هلسینکی."),
-    completionCondition: D("The local advisory session is completed and referrals are recorded.", "جلسهٔ مشاورهٔ محلی انجام و ارجاع‌های لازم ثبت شده باشند."),
+    completionCondition: D("Your initial assessment is completed and the services recommended to you are recorded.", "ارزیابی اولیهٔ شما انجام شده و خدمات پیشنهادشده ثبت شده باشند."),
   },
   "budget-plan": {
     dependency: D("Current capital, expected income and realistic housing costs.", "سرمایهٔ کنونی، درآمد موردانتظار و هزینه‌های واقع‌بینانهٔ مسکن."),

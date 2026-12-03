@@ -97,8 +97,8 @@ export const GAP_CATALOG: GapEntry[] = [
       fa: "تخلف یا اقامت غیرمجاز پیشین موردی بررسی می‌شود و شرحی مستند و واقع‌محور، تأخیر در بررسی را کاهش می‌دهد.",
     },
     action: {
-      en: "Prepare a factual explanation file and review it with a licensed legal adviser before filing.",
-      fa: "یک پروندهٔ توضیحی مستند آماده کنید و پیش از ثبت، آن را با مشاور حقوقی دارای مجوز مرور کنید.",
+      en: "Prepare a factual explanation file and review it with a licensed legal professional before filing.",
+      fa: "یک پروندهٔ توضیحی مستند آماده کنید و پیش از ثبت، آن را با متخصص حقوقی دارای مجوز مرور کنید.",
     },
   },
   {
