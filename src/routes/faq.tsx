@@ -63,23 +63,66 @@ function QuestionFinder() {
 
   return (
     <section className="mt-8" dir={dir} aria-labelledby="faq-finder-title">
-      <h2 id="faq-finder-title" className="text-xl font-bold">{t("faq.finder.title")}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("faq.finder.subtitle")}</p>
-      <form className="mt-5" onSubmit={(event) => { event.preventDefault(); search(query); }}>
-        <label className="sr-only" htmlFor="faq-finder-input">{t("faq.finder.inputlabel")}</label>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Input id="faq-finder-input" className="h-auto min-w-0 flex-1 py-3 text-start" value={query} maxLength={120} placeholder={t("faq.finder.placeholder")} aria-describedby="faq-finder-privacy" onChange={(event) => setQuery(event.target.value.slice(0, 120))} />
-          <Button type="submit" variant="secondary" className={`${PRIMARY_BTN} h-auto`}>{t("faq.finder.button")}</Button>
+      {/* Stacked card: teal plate behind, static navy card in front */}
+      <div className="relative isolate">
+        <div
+          aria-hidden="true"
+          className="absolute rounded-[20px] pointer-events-none -z-10"
+          style={{
+            backgroundColor: "var(--navigator-teal)",
+            top: 10,
+            bottom: -10,
+            insetInlineStart: 10,
+            insetInlineEnd: -10,
+          }}
+        />
+        <div
+          className="visual-preserve relative z-10 rounded-[24px] overflow-hidden p-6 md:p-9 text-white"
+          style={{
+            background: "linear-gradient(160deg, var(--navy) 0%, color-mix(in srgb, var(--navy) 85%, white) 100%)",
+            boxShadow: "0 2px 6px rgba(2,28,59,.06), 0 30px 60px -28px rgba(2,28,59,.3)",
+          }}
+        >
+          <h2 id="faq-finder-title" className="text-xl font-bold text-white">{t("faq.finder.title")}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-white/85">{t("faq.finder.subtitle")}</p>
+          <form className="mt-5" onSubmit={(event) => { event.preventDefault(); search(query); }}>
+            <label className="sr-only" htmlFor="faq-finder-input">{t("faq.finder.inputlabel")}</label>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Input
+                id="faq-finder-input"
+                className="h-auto min-w-0 flex-1 py-3 text-start rounded-xl border-0 bg-white text-[var(--navy)] placeholder:text-muted-foreground shadow-none"
+                value={query}
+                maxLength={120}
+                placeholder={t("faq.finder.placeholder")}
+                aria-describedby="faq-finder-privacy"
+                onChange={(event) => setQuery(event.target.value.slice(0, 120))}
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold cursor-pointer transition-colors duration-150 shadow-none disabled:opacity-50 bg-gold text-navy hover:bg-white hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {t("faq.finder.button")}
+              </button>
+            </div>
+            <p id="faq-finder-privacy" className="mt-2 text-xs text-white/70">{t("faq.finder.privacy")}</p>
+          </form>
+          <p className="mt-4 text-sm leading-relaxed text-white/85">{t("faq.finder.side")}</p>
+          <p className="mt-5 text-sm font-semibold text-white">{t("faq.finder.examples")}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {EXAMPLES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="inline-flex items-center justify-center rounded-full border border-gold text-gold px-[14px] py-[6px] text-[0.88rem] font-semibold max-w-full whitespace-normal text-start cursor-pointer bg-transparent transition-colors duration-150 shadow-none hover:bg-gold/14 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                onClick={() => { const text = pick(item.q).slice(0, 120); setQuery(text); search(text); }}
+              >
+                {pick(item.q)}
+              </button>
+            ))}
+          </div>
         </div>
-        <p id="faq-finder-privacy" className="mt-2 text-xs text-muted-foreground">{t("faq.finder.privacy")}</p>
-      </form>
-      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t("faq.finder.side")}</p>
-      <p className="mt-5 text-sm font-semibold">{t("faq.finder.examples")}</p>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {EXAMPLES.map((item) => (
-          <Button key={item.id} type="button" variant="outline" className={`${GHOST_BTN} h-auto max-w-full whitespace-normal text-start text-xs`} onClick={() => { const text = pick(item.q).slice(0, 120); setQuery(text); search(text); }}>{pick(item.q)}</Button>
-        ))}
       </div>
+      {/* Results, legal and pilot lines stay below the card on the page background */}
       <div aria-live="polite" aria-atomic="true" className="mt-5 space-y-3">
         {searched && <h3 className="text-sm font-bold">{t("faq.finder.results")}</h3>}
         {searched && results.length === 0 && <p className="text-sm leading-relaxed text-muted-foreground">{t("faq.finder.noresult")}</p>}
@@ -116,14 +159,16 @@ function FaqPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <AppHeader />
-      <main className="visual-page visual-faq mx-auto w-full max-w-3xl flex-1 px-4 py-14 md:px-8">
+      <main className="visual-page visual-faq mx-auto w-full max-w-3xl flex-1 px-4 pt-14 pb-20 md:px-8">
         <HelpCircle className="size-7 text-secondary" aria-hidden />
         <h1 className="mt-5 text-3xl">{t("faq.title")}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{t("faq.sub")}</p>
 
         <QuestionFinder />
 
-        <div className="mt-8 space-y-3">
+        <div className="mt-14 border-t border-border" />
+
+        <div className="mt-14 space-y-3">
           {ITEMS.map((n) => (
             <details
               key={n}
@@ -139,11 +184,13 @@ function FaqPage() {
           ))}
         </div>
 
-        <h2 className="visual-label mt-10 text-xs font-bold uppercase tracking-wider">
-          {t("support.channels")}
-        </h2>
-        <div className="mt-3">
-          <SupportChannels compact />
+        <div className="mt-14 glass-card rounded-3xl p-5">
+          <h2 className="visual-label text-xs font-bold uppercase tracking-wider">
+            {t("support.channels")}
+          </h2>
+          <div className="mt-3">
+            <SupportChannels compact />
+          </div>
         </div>
       </main>
       <SiteFooter />
