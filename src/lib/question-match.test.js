@@ -38,4 +38,12 @@ describe("approved question matching rules", () => {
     expect(loanResults.length).toBe(1);
     expect(loanResults[0].id).toBe(37);
   });
+  test("family query matches item 20 within top 3, while empty and loan queries hold", () => {
+    const familyResults = matchQuestions("همسرم بیاد فنلاند", QUESTION_BANK);
+    expect(familyResults.slice(0, 3).some((entry) => entry.id === 20)).toBe(true);
+    expect(matchQuestions("می خوام برم", QUESTION_BANK)).toEqual([]);
+    const loanResults = matchQuestions("وام", QUESTION_BANK);
+    expect(loanResults.length).toBe(1);
+    expect(loanResults[0].id).toBe(37);
+  });
 });
