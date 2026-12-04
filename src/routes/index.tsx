@@ -450,7 +450,7 @@ function Landing() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t(inst.aria)}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#CB902C] bg-transparent px-4 text-xs font-bold text-[#021C3B] transition-colors duration-200 ease-out hover:border-[#CB902C] hover:bg-[#CB902C] hover:text-[#021C3B] hover:shadow-[0_10px_20px_rgba(2,28,59,0.55)] focus-visible:border-[#CB902C] focus-visible:bg-[#CB902C] focus-visible:text-[#021C3B] focus-visible:shadow-[0_10px_20px_rgba(2,28,59,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F6F2] active:bg-[#CB902C] active:text-[#021C3B]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[oklch(0.748_0.089_84.2)] bg-transparent px-4 text-xs font-bold text-[#021C3B] transition-colors duration-200 ease-out hover:border-[oklch(0.748_0.089_84.2)] hover:bg-[oklch(0.748_0.089_84.2)] hover:text-[#021C3B] hover:shadow-[0_10px_20px_rgba(2,28,59,0.55)] focus-visible:border-[oklch(0.748_0.089_84.2)] focus-visible:bg-[oklch(0.748_0.089_84.2)] focus-visible:text-[#021C3B] focus-visible:shadow-[0_10px_20px_rgba(2,28,59,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F6F2] active:bg-[oklch(0.748_0.089_84.2)] active:text-[#021C3B]"
                   >
                     <Building2 className="size-3.5 shrink-0" aria-hidden />
                     {inst.name}
