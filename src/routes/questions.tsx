@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MessageCircleQuestion, MessageSquare } from "lucide-react";
 import { AppHeader, SiteFooter } from "@/components/BrandHeader";
@@ -29,6 +29,12 @@ export const Route = createFileRoute("/questions")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  validateSearch: (search: Record<string, unknown>): { id?: number } => {
+    const raw = search["id"];
+    const value =
+      typeof raw === "number" ? raw : typeof raw === "string" && /^-?\d+$/.test(raw) ? Number(raw) : Number.NaN;
+    return Number.isFinite(value) ? { id: value } : {};
+  },
   component: QuestionsPage,
 });
 
@@ -39,9 +45,24 @@ const NEWEST_DATE = QUESTION_BANK.reduce<string | null>(
 
 function QuestionFinder() {
   const { lang, dir, t, pick } = useI18n();
+  const { id } = Route.useSearch();
+  const resultsRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<BankItem[]>([]);
   const [searched, setSearched] = useState(false);
+
+  // Acts only on a valid bank id in the URL: an invalid or missing id leaves
+  // the input and results untouched, so switching language cannot clear them.
+  useEffect(() => {
+    if (typeof id !== "number") return;
+    const item = QUESTION_BANK.find((entry) => entry.id === id);
+    if (!item) return;
+    setQuery(pick(item.q).slice(0, 120));
+    setResults([item]);
+    setSearched(true);
+    resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
 
   function search(text: string) {
     setResults(matchQuestions(text, QUESTION_BANK));
@@ -103,7 +124,7 @@ function QuestionFinder() {
         </div>
       </div>
       {/* Results, legal and pilot lines stay below the card on the page background */}
-      <div aria-live="polite" aria-atomic="true" className="mt-8 space-y-3">
+      <div ref={resultsRef} aria-live="polite" aria-atomic="true" className="mt-8 space-y-3">
         {searched && <h3 className="text-sm font-bold">{t("faq.finder.results")}</h3>}
         {searched && results.length === 0 && <p className="text-sm leading-relaxed text-muted-foreground">{t("faq.finder.noresult")}</p>}
         {results.map((item) => {
