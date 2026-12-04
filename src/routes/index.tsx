@@ -356,8 +356,9 @@ function Landing() {
         </section>
 
         {/* Common questions card */}
-        <section className="q-page px-4 py-10 md:px-8 md:py-14">
-          <div className="relative isolate mx-auto max-w-7xl">
+        <section className="q-page py-10 md:py-14">
+          <div className="mx-auto max-w-7xl px-4 md:px-8">
+          <div className="relative isolate">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-[20px] bg-[#02808a] translate-y-[10px] ltr:translate-x-[10px] rtl:-translate-x-[10px]" />
             <div className="visual-preserve relative z-10 overflow-hidden rounded-[24px] bg-[var(--q-navy)] p-6 text-white md:px-[40px] md:py-[34px] lg:grid lg:grid-cols-2 lg:items-center lg:gap-10" style={{ boxShadow: "0 2px 6px rgba(2,28,59,.06), 0 30px 60px -28px rgba(2,28,59,.3)" }}>
               <div>
@@ -377,6 +378,7 @@ function Landing() {
                 </Link>
               </div>
             </div>
+          </div>
           </div>
         </section>
 

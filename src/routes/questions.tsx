@@ -51,18 +51,30 @@ function QuestionFinder() {
   const [results, setResults] = useState<BankItem[]>([]);
   const [searched, setSearched] = useState(false);
 
+  const prefillRef = useRef<{ id: number | null; text: string }>({ id: null, text: "" });
+
   // Acts only on a valid bank id in the URL: an invalid or missing id leaves
-  // the input and results untouched, so switching language cannot clear them.
+  // the input and results untouched. On a language change the prefilled text
+  // follows the language unless the user has edited it.
   useEffect(() => {
     if (typeof id !== "number") return;
     const item = QUESTION_BANK.find((entry) => entry.id === id);
     if (!item) return;
-    setQuery(pick(item.q).slice(0, 120));
-    setResults([item]);
-    setSearched(true);
-    resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const text = pick(item.q).slice(0, 120);
+    if (prefillRef.current.id !== id) {
+      prefillRef.current = { id, text };
+      setQuery(text);
+      setResults([item]);
+      setSearched(true);
+      resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (query === prefillRef.current.text && query !== text) {
+      prefillRef.current.text = text;
+      setQuery(text);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
+  }, [id, lang]);
 
   function search(text: string) {
     setResults(matchQuestions(text, QUESTION_BANK));
