@@ -32,4 +32,10 @@ describe("approved question matching rules", () => {
   test("caps queries at 120 characters", () => {
     expect(matchQuestions(`${" ".repeat(120)}bank`, QUESTION_BANK)).toEqual([]);
   });
+  test("prevents mid-word substring matches and matches standalone keywords", () => {
+    expect(matchQuestions("می خوام برم", QUESTION_BANK)).toEqual([]);
+    const loanResults = matchQuestions("وام", QUESTION_BANK);
+    expect(loanResults.length).toBe(1);
+    expect(loanResults[0].id).toBe(37);
+  });
 });
