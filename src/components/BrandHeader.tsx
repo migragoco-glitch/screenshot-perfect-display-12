@@ -140,6 +140,7 @@ export function AppHeader({ registered, quickCheckCta = false }: { registered?: 
             <Link to="/" hash="how-it-works" onClick={() => setMobileMenuOpen(false)} className="hover:text-foreground">{t("nav.how")}</Link>
             <Link to="/" hash="pricing" onClick={() => setMobileMenuOpen(false)} className="hover:text-foreground">{t("nav.pricing")}</Link>
             <Link to="/faq" onClick={() => setMobileMenuOpen(false)} className="hover:text-foreground">{t("nav.faq")}</Link>
+            <Link to="/questions" onClick={() => setMobileMenuOpen(false)} className="hover:text-foreground" activeProps={{ className: "text-foreground font-bold" }}>{t("questions.title")}</Link>
             <a href="https://www.migrago.fi" className="hover:text-foreground">{t("footer.qrCaption")}</a>
           </nav>
           <CountrySelector />
@@ -186,15 +187,15 @@ export function AppHeader({ registered, quickCheckCta = false }: { registered?: 
               <Link to="/start">{t("hero.startCta")}</Link>
             </Button>
           ) : null}
-          <div className="hidden flex-wrap items-center gap-2 lg:flex">{renderMenuItems()}</div>
-          <div className="lg:hidden">
+          <div className="hidden flex-wrap items-center gap-2 xl:flex">{renderMenuItems()}</div>
+          <div className="xl:hidden">
             <Popover open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <PopoverTrigger asChild>
                 <Button variant="outline" size="sm" aria-expanded={mobileMenuOpen} className="shared-header-menu rounded-full">
                   <Menu className="size-4" aria-hidden />{t("nav.menu")}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent align="end" dir={lang === "fa" ? "rtl" : "ltr"} aria-label={t("nav.menu")} className="visual-header-panel flex max-h-[var(--radix-popover-content-available-height)] max-w-[calc(100vw-2rem)] flex-wrap items-center gap-3 overflow-y-auto lg:hidden">
+              <PopoverContent align="end" dir={lang === "fa" ? "rtl" : "ltr"} aria-label={t("nav.menu")} className="visual-header-panel flex max-h-[var(--radix-popover-content-available-height)] max-w-[calc(100vw-2rem)] flex-wrap items-center gap-3 overflow-y-auto xl:hidden">
                 {renderMenuItems(true)}
               </PopoverContent>
             </Popover>
@@ -248,6 +249,9 @@ export function SiteFooter({ hideLegal = false }: { hideLegal?: boolean }) {
           <nav className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold">
             <Link to="/faq" className="underline underline-offset-4 hover:opacity-80">
               {t("nav.faq")}
+            </Link>
+            <Link to="/questions" className="underline underline-offset-4 hover:opacity-80">
+              {t("questions.title")}
             </Link>
             <Link to="/contact" className="underline underline-offset-4 hover:opacity-80">
               {t("nav.contact")}

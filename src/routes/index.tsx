@@ -10,6 +10,12 @@ import { RoadmapBars } from "@/components/RoadmapBars";
 import { useAppState } from "@/lib/store";
 import { AREAS, type AreaId, TITLE_OVERRIDES } from "@/lib/area-flow";
 import { KNOWLEDGE_TABLE } from "@/lib/roadmap";
+import { QUESTION_BANK } from "@/lib/question-bank";
+
+const LANDING_QUESTIONS = [10, 30, 7, 20, 32].flatMap((id) => {
+  const item = QUESTION_BANK.find((entry) => entry.id === id);
+  return item ? [item] : [];
+});
 
 function mockStepTitle(id: string, lang: "en" | "fa", t: (key: TKey) => string) {
   const bilingual = TITLE_OVERRIDES[id] ?? KNOWLEDGE_TABLE.find((entry) => entry.id === id)?.title;
@@ -345,6 +351,27 @@ function Landing() {
                   <p className="text-base font-semibold text-foreground md:text-lg">{t("hero.tagline")}</p>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Common questions card */}
+        <section className="q-page px-4 py-10 md:py-14">
+          <div className="relative isolate mx-auto max-w-3xl">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-[20px] bg-[#02808a] translate-y-[10px] ltr:translate-x-[10px] rtl:-translate-x-[10px]" />
+            <div className="visual-preserve relative z-10 overflow-hidden rounded-[24px] bg-[var(--q-navy)] p-6 text-white md:px-[40px] md:py-[34px]" style={{ boxShadow: "0 2px 6px rgba(2,28,59,.06), 0 30px 60px -28px rgba(2,28,59,.3)" }}>
+              <h2 className="text-xl font-bold text-white md:text-2xl">{t("faq.finder.title")}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-white/85">{t("faq.finder.subtitle")}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {LANDING_QUESTIONS.map((item) => (
+                  <Link key={item.id} to="/questions" className="inline-flex max-w-full cursor-pointer items-center justify-center whitespace-normal rounded-full border border-[var(--q-gold)] bg-transparent px-[14px] py-[6px] text-start text-[0.88rem] font-semibold text-[var(--q-gold)] shadow-none transition-colors duration-150 hover:bg-[color-mix(in_srgb,var(--q-gold)_14%,transparent)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    {item.q[lang]}
+                  </Link>
+                ))}
+              </div>
+              <Link to="/questions" className="mt-6 inline-flex h-auto max-w-full cursor-pointer items-center justify-center whitespace-normal rounded-full bg-[var(--q-gold)] px-6 py-3.5 text-center text-sm font-bold text-[var(--q-navy)] shadow-none transition-colors duration-150 hover:bg-white hover:text-[var(--q-navy)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                {t("questions.landingBtn")}
+              </Link>
             </div>
           </div>
         </section>

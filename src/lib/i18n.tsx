@@ -32,7 +32,8 @@ export const en = {
   "faq.finder.city": "Example: Helsinki",
   "faq.finder.ngo": "Non-governmental organisation",
   "faq.finder.pilot": "Finland pilot",
-  "faq.finder.privacy": "Your question is not saved or sent.",
+  "faq.finder.privacy": "No sign-up. Your question is not saved or sent.",
+  "questions.landingBtn": "See common questions from migrants and their answers",
 
   "start.road.allDone": "All your steps are completed.",
   "start.emptyProfile.title": "Your readiness profile has not been created yet",
@@ -1031,7 +1032,8 @@ export const fa: Record<keyof typeof en, string> = {
   "faq.finder.city": "نمونه: هلسینکی",
   "faq.finder.ngo": "سازمان مردم‌نهاد",
   "faq.finder.pilot": "پایلوت فنلاند",
-  "faq.finder.privacy": "پرسش شما ذخیره یا ارسال نمی‌شود.",
+  "faq.finder.privacy": "بدون ثبت‌نام. پرسش شما ذخیره یا ارسال نمی‌شود.",
+  "questions.landingBtn": "پرسش‌های رایج مهاجران و پاسخ‌های آن‌ها را ببینید",
 
   "start.road.allDone": "همهٔ گام‌های شما انجام شد.",
   "start.emptyProfile.title": "پروفایل آمادگی شما هنوز ساخته نشده",

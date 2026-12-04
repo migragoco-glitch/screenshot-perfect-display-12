@@ -32,11 +32,6 @@ export const Route = createFileRoute("/questions")({
   component: QuestionsPage,
 });
 
-const EXAMPLES = [10, 30, 7, 20, 32].flatMap((id) => {
-  const item = QUESTION_BANK.find((entry) => entry.id === id);
-  return item ? [item] : [];
-});
-
 const NEWEST_DATE = QUESTION_BANK.reduce<string | null>(
   (max, item) => (max === null || item.checked > max ? item.checked : max),
   null,
@@ -63,7 +58,7 @@ function QuestionFinder() {
   }
 
   return (
-    <section dir={dir} aria-labelledby="faq-finder-title">
+    <section dir={dir} aria-label={t("questions.title")}>
       {/* Stacked card: teal plate behind, static navy card in front */}
       <div className="relative isolate">
         <div
@@ -77,13 +72,12 @@ function QuestionFinder() {
             boxShadow: "0 2px 6px rgba(2,28,59,.06), 0 30px 60px -28px rgba(2,28,59,.3)",
           }}
         >
-          <div aria-hidden="true" className="pointer-events-none absolute bottom-3 end-4 flex items-end gap-1 text-white opacity-[0.09]">
+          <div aria-hidden="true" className="pointer-events-none absolute bottom-3 end-4 hidden items-end md:flex gap-1 text-white opacity-[0.09]">
             <MessageSquare className="size-14" />
             <MessageCircleQuestion className="-mb-1 size-20" />
           </div>
-          <div className="relative">
-            <h2 id="faq-finder-title" className="text-xl font-bold text-white">{t("faq.finder.title")}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-white/85">{t("faq.finder.subtitle")}</p>
+          <div className="relative md:pe-44">
+            <p className="text-sm leading-relaxed text-white/85">{t("faq.finder.side")}</p>
             <form className="mt-5" onSubmit={(event) => { event.preventDefault(); search(query); }}>
               <label className="sr-only" htmlFor="faq-finder-input">{t("faq.finder.inputlabel")}</label>
               <div className="flex flex-col gap-3 sm:flex-row">
@@ -105,20 +99,6 @@ function QuestionFinder() {
               </div>
               <p id="faq-finder-privacy" className="mt-2 text-xs text-white/70">{t("faq.finder.privacy")}</p>
             </form>
-            <p className="mt-4 text-sm leading-relaxed text-white/85">{t("faq.finder.side")}</p>
-            <p className="mt-5 text-sm font-semibold text-white">{t("faq.finder.examples")}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {EXAMPLES.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="inline-flex max-w-full cursor-pointer items-center justify-center whitespace-normal rounded-full border border-[var(--q-gold)] bg-transparent px-[14px] py-[6px] text-start text-[0.88rem] font-semibold text-[var(--q-gold)] shadow-none transition-colors duration-150 hover:bg-[color-mix(in_srgb,var(--q-gold)_14%,transparent)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  onClick={() => { const text = pick(item.q).slice(0, 120); setQuery(text); search(text); }}
-                >
-                  {pick(item.q)}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       </div>
@@ -197,7 +177,6 @@ function QuestionsPage() {
         </div>
         <div className="relative mx-auto w-full max-w-3xl px-5 py-12 md:py-16">
           <h1 className="text-3xl text-[var(--navigator-navy)] md:text-4xl">{t("questions.title")}</h1>
-          <div aria-hidden="true" className="mt-4 h-[2px] w-12 bg-[var(--q-gold)]" />
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">{t("questions.lede")}</p>
           <div className="mt-6 flex flex-wrap gap-2">
             <span className={pill}><span aria-hidden="true" className="size-2 rounded-full bg-[var(--navigator-teal)]" />{t("questions.trust")}</span>

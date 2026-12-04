@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, HelpCircle } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { HelpCircle } from "lucide-react";
 import { AppHeader, SiteFooter } from "@/components/BrandHeader";
 import { SupportChannels } from "@/components/SupportChannels";
 import { useI18n } from "@/lib/i18n";
@@ -37,13 +37,6 @@ function FaqPage() {
         <HelpCircle className="size-7 text-secondary" aria-hidden />
         <h1 className="mt-5 text-3xl">{t("faq.title")}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{t("faq.sub")}</p>
-        <Link
-          to="/questions"
-          className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--navigator-teal)] underline-offset-4 hover:underline"
-        >
-          {t("faq.toQuestions")}
-          <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
-        </Link>
 
         <div className="mt-10 space-y-3">
           {ITEMS.map((n) => (
