@@ -21,6 +21,7 @@ import { Route as FounderMetricsRouteImport } from './routes/founder-metrics'
 import { Route as PaymentCancelledRouteImport } from './routes/payment-cancelled'
 import { Route as PaymentSuccessRouteImport } from './routes/payment-success'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as QuestionsRouteImport } from './routes/questions'
 import { Route as QuickCheckRouteImport } from './routes/quick-check'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -86,6 +87,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuestionsRoute = QuestionsRouteImport.update({
+  id: '/questions',
+  path: '/questions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuickCheckRoute = QuickCheckRouteImport.update({
   id: '/quick-check',
   path: '/quick-check',
@@ -120,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/payment-cancelled': typeof PaymentCancelledRoute
   '/payment-success': typeof PaymentSuccessRoute
   '/privacy': typeof PrivacyRoute
+  '/questions': typeof QuestionsRoute
   '/quick-check': typeof QuickCheckRoute
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByTo {
   '/payment-cancelled': typeof PaymentCancelledRoute
   '/payment-success': typeof PaymentSuccessRoute
   '/privacy': typeof PrivacyRoute
+  '/questions': typeof QuestionsRoute
   '/quick-check': typeof QuickCheckRoute
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/payment-cancelled': typeof PaymentCancelledRoute
   '/payment-success': typeof PaymentSuccessRoute
   '/privacy': typeof PrivacyRoute
+  '/questions': typeof QuestionsRoute
   '/quick-check': typeof QuickCheckRoute
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/payment-cancelled'
     | '/payment-success'
     | '/privacy'
+    | '/questions'
     | '/quick-check'
     | '/start'
     | '/terms'
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
     | '/payment-cancelled'
     | '/payment-success'
     | '/privacy'
+    | '/questions'
     | '/quick-check'
     | '/start'
     | '/terms'
@@ -213,6 +224,7 @@ export interface FileRouteTypes {
     | '/payment-cancelled'
     | '/payment-success'
     | '/privacy'
+    | '/questions'
     | '/quick-check'
     | '/start'
     | '/terms'
@@ -232,6 +244,7 @@ export interface RootRouteChildren {
   PaymentCancelledRoute: typeof PaymentCancelledRoute
   PaymentSuccessRoute: typeof PaymentSuccessRoute
   PrivacyRoute: typeof PrivacyRoute
+  QuestionsRoute: typeof QuestionsRoute
   QuickCheckRoute: typeof QuickCheckRoute
   StartRoute: typeof StartRoute
   TermsRoute: typeof TermsRoute
@@ -324,6 +337,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/questions': {
+      id: '/questions'
+      path: '/questions'
+      fullPath: '/questions'
+      preLoaderRoute: typeof QuestionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quick-check': {
       id: '/quick-check'
       path: '/quick-check'
@@ -368,6 +388,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaymentCancelledRoute: PaymentCancelledRoute,
   PaymentSuccessRoute: PaymentSuccessRoute,
   PrivacyRoute: PrivacyRoute,
+  QuestionsRoute: QuestionsRoute,
   QuickCheckRoute: QuickCheckRoute,
   StartRoute: StartRoute,
   TermsRoute: TermsRoute,

@@ -1,8 +1,15 @@
+import { Globe, IdCard, Landmark, HeartPulse, House, Users, Briefcase, Languages, Building2, type LucideIcon } from "lucide-react";
 import type { Answers, Bilingual } from "./questions";
 import { en, fa, type Lang, type TKey } from "./i18n";
 import { KNOWLEDGE_TABLE } from "./roadmap";
 
 export type AreaId = "status" | "id" | "bank" | "housing" | "kela" | "family" | "work" | "language" | "comm";
+export const AREA_COLORS: Record<AreaId, string> = {
+  status: "var(--navigator-light-teal)", id: "var(--navigator-light-teal)", bank: "var(--navigator-light-teal)",
+  kela: "var(--navigator-teal)", housing: "var(--navigator-teal)", work: "var(--navigator-gold)",
+  family: "var(--navigator-olive)", language: "var(--navigator-olive)", comm: "var(--navigator-gold)",
+};
+export const AREA_ICONS: Record<AreaId, LucideIcon> = { status: Globe, id: IdCard, bank: Landmark, kela: HeartPulse, housing: House, family: Users, work: Briefcase, language: Languages, comm: Building2 };
 export type Route = "eu" | "nordic" | "noneu";
 export function suggestRoute(country: unknown): Route | undefined {
   if (typeof country !== "string" || !country.trim()) return undefined;

@@ -1,13 +1,13 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Fragment, useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Briefcase, ListChecks, MapPin, Route as RouteIcon, Building2, Check, ExternalLink, Globe, HeartPulse, House, IdCard, Info, Landmark, Languages, Lock, Trash2, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, ListChecks, MapPin, Route as RouteIcon, Check, ExternalLink, Info, Lock, Trash2 } from "lucide-react";
 import { AppHeader, SiteFooter } from "@/components/BrandHeader";
 import { FoundersCircleModal, InstitutionBadge } from "@/components/FeedbackWidgets";
 import { ProfilePreview, RoadmapSummary } from "@/components/RoadmapSummary";
 import { RoadmapBars } from "@/components/RoadmapBars";
 import { QuestionField } from "@/components/QuestionField";
 import { Button } from "@/components/ui/button";
-import { AREAS, MUNICIPALITIES, STEP_AREA, sharedQuestionAreas, documentsForSteps, weeksRange, buildAreaSteps, suggestRoute, formatCheckedDate, earlyChildhoodLocalUrl, type AreaId, type AreaStep } from "@/lib/area-flow";
+import { AREAS, AREA_COLORS, AREA_ICONS as ICONS, MUNICIPALITIES, STEP_AREA, sharedQuestionAreas, documentsForSteps, weeksRange, buildAreaSteps, suggestRoute, formatCheckedDate, earlyChildhoodLocalUrl, type AreaId, type AreaStep } from "@/lib/area-flow";
 import { localizeNumber, useI18n } from "@/lib/i18n";
 import { QUESTIONS, isAnswered, isQuestionApplicable } from "@/lib/questions";
 import { hasNavigatorAccess, recordStartAnswer, trackEvent, useAppState } from "@/lib/store";
@@ -44,17 +44,11 @@ function readIds(key: string): string[] {
 function saveIds(key: string, ids: string[]) {
   try { window.localStorage.setItem(key, JSON.stringify(ids)); } catch { /* Storage may be unavailable. */ }
 }
-const ICONS = { status: Globe, id: IdCard, bank: Landmark, kela: HeartPulse, housing: House, family: Users, work: Briefcase, language: Languages, comm: Building2 };
 
 const PHASE_COLORS = ["var(--navigator-light-teal)", "var(--navigator-teal)", "var(--navigator-olive)", "var(--navigator-gold)"];
 const PRIMARY_BTN = "start-primary inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold disabled:opacity-50";
 const GHOST_BTN = "start-secondary inline-flex items-center justify-center gap-2 rounded-full border bg-transparent px-5 py-3 text-sm font-semibold";
 const LABEL = "start-label text-xs font-semibold uppercase tracking-wide";
-const AREA_COLORS: Record<AreaId, string> = {
-  status: "var(--navigator-light-teal)", id: "var(--navigator-light-teal)", bank: "var(--navigator-light-teal)",
-  kela: "var(--navigator-teal)", housing: "var(--navigator-teal)", work: "var(--navigator-gold)",
-  family: "var(--navigator-olive)", language: "var(--navigator-olive)", comm: "var(--navigator-gold)",
-};
 const QUICK_CITIES = [
   { city: "Helsinki", color: "var(--navigator-light-teal)" },
   { city: "Espoo", color: "var(--navigator-teal)" },
