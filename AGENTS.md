@@ -21,3 +21,4 @@
 - Premium dashboard progress derives from the same area steps, profile additions and stored completion IDs as /start; resolve knowledge weeks in the profile-link helper and use the existing phase start for overlay-only steps, so no second roadmap is generated.
 - Share roadmap summary and profile preview presentation between /start and dashboard; keep persisted step/document IDs unchanged so both views reflect the same progress.
 - Snapshot submitted answers with their skip flag and scoring context; recorded-answer links use an explicit read-only view so viewing preserves drafts, while confirmed re-assessment alone reopens them.
+- Keep FAQ question matching in pure bank/matcher modules and the finder inside the FAQ route; component-only input state prevents storage, network and analytics exposure.

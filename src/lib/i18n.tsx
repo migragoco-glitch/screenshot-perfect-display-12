@@ -11,6 +11,25 @@ import {
 export type Lang = "en" | "fa";
 
 export const en = {
+  "faq.finder.title": "Only the right question can get a precise answer.",
+  "faq.finder.subtitle": "Today the problem is not a lack of information, but knowing what to ask, how to ask it, and at which stage.",
+  "faq.finder.side": "Just write your question in plain words. MigraGo matches it with the questions migrants commonly ask and shows the related step on the settlement and integration path, together with its official source.",
+  "faq.finder.legal": "MigraGo does not replace legal advice or official authorities.",
+  "faq.finder.placeholder": "Write your question, for example: How do I open a bank account?",
+  "faq.finder.inputlabel": "Write your question",
+  "faq.finder.button": "Search",
+  "faq.finder.examples": "Example questions",
+  "faq.finder.results": "Related results",
+  "faq.finder.source": "Official source:",
+  "faq.finder.checked": "Last checked:",
+  "faq.finder.step": "Related step:",
+  "faq.finder.cta": "See my path in MigraGo",
+  "faq.finder.noresult": "We could not find a specific answer for this question in our list. Try rephrasing it more simply, or use the frequently asked questions at the bottom of the page.",
+  "faq.finder.city": "Example: Helsinki",
+  "faq.finder.ngo": "Non-governmental organisation",
+  "faq.finder.pilot": "Finland pilot",
+  "faq.finder.privacy": "Your question is not saved or sent.",
+
   "start.road.allDone": "All your steps are completed.",
   "start.emptyProfile.title": "Your readiness profile has not been created yet",
   "start.emptyProfile.sub": "Answer the assessment questions to fill in these sections.",
@@ -987,6 +1006,25 @@ export const en = {
 };
 
 export const fa: Record<keyof typeof en, string> = {
+  "faq.finder.title": "فقط به پرسشِ درست می‌شود پاسخ دقیق داد.",
+  "faq.finder.subtitle": "امروز مشکل، کمبود اطلاعات نیست؛ بلکه دانستن این است که چه چیزی را، چگونه و در چه مرحله‌ای باید پرسید.",
+  "faq.finder.side": "کافی است پرسش خود را به زبان ساده بنویسید. میگراگو آن را با پرسش‌های رایج مهاجران تطبیق می‌دهد و گام مرتبط در مسیر استقرار و ادغام را، همراه با منبع رسمی آن، نشان می‌دهد.",
+  "faq.finder.legal": "میگراگو جایگزین مشاورهٔ حقوقی یا مراجع رسمی نیست.",
+  "faq.finder.placeholder": "پرسش خود را بنویسید، مثلاً: چطور حساب بانکی باز کنم؟",
+  "faq.finder.inputlabel": "پرسش خود را بنویسید",
+  "faq.finder.button": "جست‌وجو",
+  "faq.finder.examples": "نمونه پرسش‌ها",
+  "faq.finder.results": "نتایج مرتبط",
+  "faq.finder.source": "منبع رسمی:",
+  "faq.finder.checked": "آخرین بررسی:",
+  "faq.finder.step": "گام مرتبط:",
+  "faq.finder.cta": "مسیر خودم را در میگراگو ببینم",
+  "faq.finder.noresult": "پاسخ مشخصی برای این پرسش در فهرست ما پیدا نشد. پرسش را ساده‌تر بنویسید یا از پرسش‌های متداول پایین صفحه استفاده کنید.",
+  "faq.finder.city": "نمونه: هلسینکی",
+  "faq.finder.ngo": "سازمان مردم‌نهاد",
+  "faq.finder.pilot": "پایلوت فنلاند",
+  "faq.finder.privacy": "پرسش شما ذخیره یا ارسال نمی‌شود.",
+
   "start.road.allDone": "همهٔ گام‌های شما انجام شد.",
   "start.emptyProfile.title": "پروفایل آمادگی شما هنوز ساخته نشده",
   "start.emptyProfile.sub": "با پاسخ به سؤال‌های ارزیابی، این بخش‌ها برای شما پر می‌شود.",

@@ -1,5 +1,7 @@
 # Current roadmap
 
+- [x] Implement the approved FAQ question finder, exact bilingual bank and matching rules; verify without publishing or changing existing FAQ items and other routes.
+
 - [x] Implement authenticated one-time Premium checkout, verified payment callbacks, atomic pass stacking/refunds, server-sourced access, bilingual consent and activation polling; verify once without browser checks or publishing.
 
 - [x] Apply TASK 1 assessment locking, recorded-answer viewing and draft cancellation only; verify once, without browser checks or publishing.
